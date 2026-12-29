@@ -9,3 +9,7 @@ cache/cache.pkl
 endpoint_data/
 test.py
 releases/
+.venv/
+.ruff_cache/
+.pytest_cache/
+practice.json

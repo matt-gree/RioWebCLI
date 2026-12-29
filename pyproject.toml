@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rio-cli"
+version = "2.0.0.dev0"
+description = "Manage Project Rio from the terminal, by menu or by command"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "click>=8.1.8",
+    "projectrio[web]>=1.1.1,<2",
+    "prompt_toolkit>=3.0.50",
+    "rich>=13.9",
+    "tzdata; sys_platform == 'win32'",
+]
+
+[project.scripts]
+rio = "rio_cli.app:main"
+
+[dependency-groups]
+dev = ["pexpect", "pyte", "pytest", "pytest-xdist", "ruff"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rio_cli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+include = ["src/**/*.py", "tests/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RET", "PTH"]
